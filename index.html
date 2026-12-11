@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VowCam — The disposable camera your guests already carry</title>
+<meta name="description" content="Guests scan a QR code and shoot film-style photos from their browser. No app, no account. Everything reveals after the wedding. One flat price: $34.99.">
+<style>
+  :root{
+    --cream:#faf4ea; --paper:#fffaf1; --ink:#2e2118; --ink-soft:#5c4a3a;
+    --terra:#c05b2e; --terra-deep:#9c4520; --rose:#d98a7e; --gold:#c99a3c;
+    --sage:#7d8b6a; --line:#e7d9c4; --card:#fffdf7;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--terra)}
+  a{color:inherit}
+
+  /* nav */
+  nav{padding:20px 0}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-family:var(--serif);font-size:1.45rem;letter-spacing:.01em}
+  .logo em{font-style:italic;color:var(--terra)}
+  .nav-cta{font-size:.9rem;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;transition:.2s}
+  .nav-cta:hover{background:var(--ink);color:var(--cream)}
+
+  /* hero */
+  .hero{padding:34px 0 70px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;
+    background:radial-gradient(ellipse at center,rgba(217,138,126,.28),transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.7rem);margin:16px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--terra)}
+  .hero p.lede{font-size:1.13rem;color:var(--ink-soft);max-width:32rem}
+  .price-line{display:flex;align-items:baseline;gap:12px;margin:28px 0 6px;flex-wrap:wrap}
+  .price{font-family:var(--serif);font-size:2.5rem}
+  .price-note{color:var(--ink-soft);font-size:.95rem}
+  .price-note strong{color:var(--ink)}
+  .cta-row{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--terra);color:#fff8ee;text-decoration:none;font-weight:700;
+    padding:15px 30px;border-radius:999px;font-size:1rem;border:none;cursor:pointer;transition:.2s;
+    box-shadow:0 10px 24px rgba(192,91,46,.32)}
+  .btn:hover{background:var(--terra-deep);transform:translateY(-1px)}
+  .cta-sub{font-size:.88rem;color:var(--ink-soft)}
+  .ticks{list-style:none;margin-top:26px;display:grid;gap:8px;font-size:.95rem;color:var(--ink-soft)}
+  .ticks li::before{content:"✓";color:var(--sage);font-weight:800;margin-right:10px}
+
+  /* phone + table card visual */
+  .stage{position:relative;min-height:520px}
+  .phone{position:absolute;left:6%;top:0;width:250px;background:#241a12;border-radius:38px;padding:11px;
+    box-shadow:0 34px 60px rgba(62,40,20,.35);transform:rotate(-3deg)}
+  .screen{border-radius:29px;overflow:hidden;background:#f3e3cb;aspect-ratio:9/18.6;position:relative}
+  .screen svg.scene{display:block;width:100%;height:100%}
+  .screen .hud{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 18px;color:#fff8ee;
+    background:linear-gradient(transparent,rgba(30,18,8,.72));font-size:.78rem}
+  .hud .shots{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;letter-spacing:.06em}
+  .shutter{width:54px;height:54px;border-radius:50%;border:4px solid #fff8ee;margin:0 auto;background:rgba(255,248,238,.25)}
+  .screen .topbar{position:absolute;top:0;left:0;right:0;padding:14px 16px;display:flex;justify-content:space-between;
+    color:#fff8ee;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .tablecard{position:absolute;right:0;bottom:6px;width:238px;background:var(--card);border:1px solid var(--line);
+    border-radius:6px;padding:26px 22px 22px;text-align:center;transform:rotate(3.5deg);
+    box-shadow:0 26px 48px rgba(62,40,20,.22)}
+  .tablecard::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:4px;pointer-events:none}
+  .tablecard .tc-eyebrow{letter-spacing:.26em;font-size:.62rem;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .tablecard h3{font-size:1.28rem;margin:8px 0 4px}
+  .tablecard p{font-size:.82rem;color:var(--ink-soft)}
+  .qr{width:118px;height:118px;margin:16px auto 10px;display:block}
+  .tablecard .tc-foot{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .filmstrip{position:absolute;right:8%;top:-6px;transform:rotate(7deg);background:#241a12;padding:8px 6px;border-radius:4px;
+    display:grid;gap:6px;box-shadow:0 18px 34px rgba(62,40,20,.3)}
+  .filmstrip i{display:block;width:52px;height:38px;border-radius:2px}
+  .filmstrip i:nth-child(1){background:linear-gradient(150deg,#e8b48a,#c05b2e)}
+  .filmstrip i:nth-child(2){background:linear-gradient(150deg,#d98a7e,#8a4a3a)}
+  .filmstrip i:nth-child(3){background:linear-gradient(150deg,#e5cf9e,#a97c2f)}
+
+  /* sections */
+  section{padding:72px 0}
+  .sec-head{max-width:38rem;margin-bottom:42px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin:12px 0 12px}
+  .sec-head h2 em{font-style:italic;color:var(--terra)}
+  .sec-head p{color:var(--ink-soft)}
+  .alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 26px;position:relative}
+  .step .num{font-family:var(--serif);font-style:italic;font-size:2.6rem;color:var(--rose);line-height:1}
+  .step h3{font-size:1.22rem;margin:14px 0 8px}
+  .step p{color:var(--ink-soft);font-size:.96rem}
+
+  .wedges{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .wedge{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 26px}
+  .wedge .icon{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:#f6e7d2;display:grid;place-items:center}
+  .wedge h3{font-size:1.15rem;margin-bottom:6px}
+  .wedge p{color:var(--ink-soft);font-size:.96rem}
+
+  /* pricing */
+  .pricing{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+  .plan{border-radius:16px;padding:34px 32px}
+  .plan.main{background:#2e2118;color:#f7ecdb;box-shadow:0 28px 52px rgba(46,33,24,.28)}
+  .plan.main .eyebrow{color:var(--rose)}
+  .plan h3{font-size:1.35rem;margin:10px 0 4px}
+  .plan .big{font-family:var(--serif);font-size:3.2rem;line-height:1.1}
+  .plan .big small{font-size:1rem;color:#cdb79e}
+  .plan ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px;font-size:.97rem}
+  .plan.main ul{color:#e9dbc4}
+  .plan ul li::before{content:"✓";margin-right:10px;font-weight:800;color:var(--gold)}
+  .plan.free{background:var(--card);border:1.5px dashed #c9ae83}
+  .plan.free p,.plan.free ul{color:var(--ink-soft)}
+  .plan .fine{font-size:.85rem;opacity:.75;margin-top:14px}
+
+  /* faq */
+  .faq{max-width:760px}
+  details{border-bottom:1px solid var(--line);padding:6px 0}
+  summary{cursor:pointer;font-family:var(--serif);font-size:1.12rem;padding:14px 34px 14px 0;position:relative;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.4rem;color:var(--terra);transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--ink-soft);padding:0 30px 18px 0;font-size:.97rem}
+
+  /* reserve */
+  .reserve{background:#2e2118;color:#f7ecdb;border-radius:20px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .reserve h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin:12px 0 14px}
+  .reserve h2 em{font-style:italic;color:var(--rose)}
+  .reserve p{color:#dcc9ab;font-size:.98rem}
+  .reserve .honest{margin-top:20px;border-left:3px solid var(--gold);padding-left:16px;font-size:.92rem}
+  form{display:grid;gap:16px}
+  label{font-size:.85rem;font-weight:600;letter-spacing:.04em;display:grid;gap:7px}
+  input{font:inherit;padding:13px 15px;border-radius:10px;border:1px solid #57432f;background:#3a2b1d;color:#f7ecdb;width:100%}
+  input:focus{outline:2px solid var(--gold);border-color:transparent}
+  input::placeholder{color:#a68d6c}
+  .form-note{font-size:.85rem;color:#c3ab87}
+  form .btn{justify-self:start}
+  .form-error{display:none;color:#f0a58e;font-size:.9rem}
+
+  footer{padding:44px 0 54px;color:var(--ink-soft);font-size:.9rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer .logo{font-size:1.15rem;color:var(--ink)}
+
+  @media(max-width:860px){
+    .hero-grid,.pricing,.reserve{grid-template-columns:1fr}
+    .steps,.wedges{grid-template-columns:1fr}
+    .stage{min-height:500px;max-width:440px;margin:6px auto 0;width:100%}
+    .reserve{padding:34px 26px}
+    section{padding:54px 0}
+  }
+  @media(max-width:430px){
+    .phone{width:218px;left:0}
+    .tablecard{width:208px}
+    .filmstrip{display:none}
+    .stage{min-height:470px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo"><span data-brand>VowCam</span><em>.</em></div>
+  <a class="nav-cta" href="#reserve">Reserve founding price</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">The wedding disposable camera, reimagined</p>
+    <h1>Your guests shoot the wedding. <em>Nobody sees a thing</em> — until the reveal.</h1>
+    <p class="lede"><span data-brand>VowCam</span> puts a QR code on every table. Guests scan it and take film-style photos right in their browser — limited shots, no preview, no deleting, just like a disposable camera. After the wedding, the whole roll develops at once.</p>
+    <div class="price-line">
+      <span class="price">$34.99</span>
+      <span class="price-note"><strong>one flat price, everything included.</strong><br>Unlimited photos &amp; video, full-resolution downloads, 12 months of storage. No add-on fees, ever.</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#reserve">Reserve the founding price</a>
+      <span class="cta-sub">In development — reserving costs nothing today.</span>
+    </div>
+    <ul class="ticks">
+      <li>No app to download, no account, no phone number</li>
+      <li>Works even with no signal — photos save on the phone and upload automatically</li>
+      <li>Free for celebrations of 10 guests or fewer</li>
+    </ul>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="filmstrip"><i></i><i></i><i></i></div>
+    <div class="phone"><div class="screen">
+      <svg class="scene" viewBox="0 0 250 516" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2c99b"/><stop offset=".55" stop-color="#e09a72"/><stop offset="1" stop-color="#b45f3c"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="250" height="516" fill="url(#sky)"/>
+        <circle cx="125" cy="215" r="120" fill="url(#sun)"/>
+        <circle cx="125" cy="215" r="42" fill="#ffedc4"/>
+        <path d="M0 380 Q70 330 140 368 T250 352 V516 H0 Z" fill="#7a4630"/>
+        <path d="M0 430 Q90 392 170 420 T250 408 V516 H0 Z" fill="#54301f"/>
+        <!-- couple silhouette -->
+        <g fill="#2e1c10">
+          <circle cx="108" cy="352" r="11"/><path d="M96 364 q12-6 24 0 l4 66 h-32 Z"/>
+          <circle cx="143" cy="355" r="10"/><path d="M132 366 q11-5 22 0 l16 64 h-46 Z"/>
+        </g>
+        <!-- string lights -->
+        <path d="M-10 60 Q125 130 260 50" fill="none" stroke="#5c3a22" stroke-width="1.6"/>
+        <g fill="#ffe9b8">
+          <circle cx="30" cy="82" r="4"/><circle cx="70" cy="98" r="4"/><circle cx="112" cy="104" r="4"/>
+          <circle cx="155" cy="98" r="4"/><circle cx="196" cy="84" r="4"/><circle cx="232" cy="64" r="4"/>
+        </g>
+      </svg>
+      <div class="topbar"><span data-brand>VowCam</span><span>● REC</span></div>
+      <div class="hud">
+        <div class="shots"><span>Table 7</span><span>18 / 24 shots left</span></div>
+        <div class="shutter"></div>
+      </div>
+    </div></div>
+
+    <div class="tablecard">
+      <p class="tc-eyebrow">Emma &amp; Noah · 06.13.2027</p>
+      <h3>Be our photographers</h3>
+      <p>Scan, shoot, and surprise us tomorrow.</p>
+      <svg class="qr" id="qrSvg" viewBox="0 0 25 25" role="img" aria-label="Sample QR code"></svg>
+      <p class="tc-foot">No app needed · <span data-brand>VowCam</span></p>
+    </div>
+  </div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, <em>zero instructions</em> for your guests</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Create your event</h3>
+      <p>Set your date, pick how many shots each guest gets, choose a film look, and set the reveal moment. Takes about two minutes, right in your browser.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>Print the QR table cards</h3>
+      <p>Download print-ready cards with your event's QR code and put one on every table. Guests scan and the camera opens instantly — nothing to install, nothing to sign up for.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Photos reveal after the wedding</h3>
+      <p>Guests can't preview or delete, so every shot is honest. When your reveal time arrives, the full gallery develops at once — download everything in original quality.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Why couples choose it</p>
+    <h2>Built for the way weddings <em>actually</em> go</h2>
+    <p>Grandma won't install an app. The barn has no signal. The best moments happen off the photographer's shot list. <span data-brand>VowCam</span> is designed around all three.</p>
+  </div>
+  <div class="wedges">
+    <div class="wedge">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c05b2e" stroke-width="2" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg></div>
+      <div>
+        <h3>Truly zero friction</h3>
+        <p>Scan and shoot. No app download, no account, no phone number, no password — on iPhone and Android alike. If a guest can open a menu QR code, they can use this.</p>
+      </div>
+    </div>
+    <div class="wedge">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c05b2e" stroke-width="2" stroke-linecap="round"><path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+      <div>
+        <h3>No signal? No lost photos</h3>
+        <p>Barn, vineyard, basement ballroom — every photo is saved on the guest's phone first and uploads automatically the moment a connection returns. Nothing depends on venue Wi-Fi.</p>
+      </div>
+    </div>
+    <div class="wedge">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c05b2e" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></div>
+      <div>
+        <h3>Original quality, film soul</h3>
+        <p>A warm film look on every shot — and the full-resolution original kept underneath. Download everything at the quality the phone captured it, not a compressed copy.</p>
+      </div>
+    </div>
+    <div class="wedge">
+      <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c05b2e" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8s-4 0-4-2.5S12 3 12 8Zm0 0s4 0 4-2.5S12 3 12 8Z"/></svg></div>
+      <div>
+        <h3>The delayed-reveal surprise</h3>
+        <p>Nobody — not even you — sees the photos during the party. The morning-after reveal is the moment couples talk about: the wedding through your guests' eyes, all at once.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Pricing</p>
+    <h2>One price. <em>Everything</em> in it.</h2>
+    <p>Most wedding camera apps charge $30–35 for 100 guests, then add fees for unlimited shots, video, downloads, or keeping your photos. We think that's backwards.</p>
+  </div>
+  <div class="pricing">
+    <div class="plan main">
+      <p class="eyebrow">Founding price · per wedding</p>
+      <div class="big">$34.99 <small>one time</small></div>
+      <ul>
+        <li>Unlimited guests, unlimited photos &amp; video</li>
+        <li>Full-resolution original downloads</li>
+        <li>12 months of storage included</li>
+        <li>Print-ready QR table cards</li>
+        <li>No add-on fees — this is the whole price</li>
+      </ul>
+      <a class="btn" href="#reserve">Reserve the founding price</a>
+      <p class="fine">Reserving today costs nothing. You only pay when <span data-brand>VowCam</span> launches and you're ready to create your event.</p>
+    </div>
+    <div class="plan free">
+      <p class="eyebrow">Free</p>
+      <div class="big">$0</div>
+      <h3>Small celebrations</h3>
+      <ul>
+        <li>Up to 10 guests</li>
+        <li>Same scan-and-shoot camera</li>
+        <li>Same delayed reveal</li>
+      </ul>
+      <p class="fine">Perfect for an elopement dinner, a rehearsal, or trying it before the big day.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Questions</p>
+    <h2>Everything couples <em>ask first</em></h2>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>Do guests need to install an app?</summary>
+      <p>No. Guests point their phone camera at the QR code on the table card and the <span data-brand>VowCam</span> camera opens in their browser. No download, no account, no phone number, no password — it works the same on iPhone and Android.</p>
+    </details>
+    <details>
+      <summary>What if the venue has no signal?</summary>
+      <p>Photos are saved on each guest's phone first, then upload automatically as soon as a connection comes back — later that night, on the drive home, whenever. Guests don't need to do anything, and no photo depends on the venue's Wi-Fi.</p>
+    </details>
+    <details>
+      <summary>How long are our photos stored?</summary>
+      <p>12 months from your wedding day, included in the price. You'll get a reminder well before that so you can download the full gallery in original quality and keep it forever.</p>
+    </details>
+    <details>
+      <summary>When do the photos reveal?</summary>
+      <p>You choose the reveal moment when you create your event — the morning after is a favorite. Until then, nobody can see the photos, including you and your guests. At reveal time the entire gallery develops at once.</p>
+    </details>
+    <details>
+      <summary>What does reserving actually commit me to?</summary>
+      <p>Nothing. <span data-brand>VowCam</span> is in development right now, and reserving simply locks in the $34.99 founding price for your wedding. No card is charged today, and you can cancel your reservation any time before launch — just reply to the email and it's done.</p>
+    </details>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="reserve" id="reserve">
+    <div>
+      <p class="eyebrow" style="color:var(--rose)">Founding reservations open</p>
+      <h2>Save your date, <em>lock the price</em></h2>
+      <p>Tell us when the wedding is and roughly how many guests you're expecting. We'll write back to confirm your founding-price reservation and let you know the moment <span data-brand>VowCam</span> is ready for your day.</p>
+      <p class="honest">Honest note: <span data-brand>VowCam</span> is still in development. Reserving is free, charges nothing, and can be cancelled any time before launch. If we can't be ready for your date, we'll tell you early — not the week of the wedding.</p>
+    </div>
+    <form id="reserveForm" novalidate>
+      <label>Your email
+        <input type="email" id="fEmail" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Wedding date
+        <input type="date" id="fDate" required>
+      </label>
+      <label>Expected guests
+        <input type="number" id="fGuests" min="1" max="2000" placeholder="e.g. 120" inputmode="numeric" required>
+      </label>
+      <p class="form-error" id="formError">Please fill in all three fields with a valid email.</p>
+      <button class="btn" type="submit">Reserve my founding price</button>
+      <p class="form-note">This opens your email app with the details pre-filled — just press send there. Nothing is collected or charged on this page.</p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span data-brand>VowCam</span><em style="color:var(--terra)">.</em></div>
+  <div>The disposable camera your guests already carry.</div>
+  <div>Currently in development · Founding price $34.99</div>
+</div></footer>
+
+<script>
+  /* ============================================================
+     BRAND NAME — change this one line to rebrand the whole page.
+     ============================================================ */
+  const BRAND = "VowCam";
+  const CONTACT_EMAIL = "ewan042626@gmail.com";
+
+  document.querySelectorAll("[data-brand]").forEach(el => el.textContent = BRAND);
+  document.title = BRAND + " — The disposable camera your guests already carry";
+
+  /* Decorative QR-style pattern for the sample table card (not a real code). */
+  (function drawQR(){
+    const svg = document.getElementById("qrSvg");
+    const N = 25, seed = BRAND.split("").reduce((a,c)=>a+c.charCodeAt(0),7);
+    let s = seed, cells = "";
+    const rnd = () => (s = (s*1103515245 + 12345) % 2147483648) / 2147483648;
+    const inFinder = (x,y) => (x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+    for (let y=0;y<N;y++) for (let x=0;x<N;x++)
+      if (!inFinder(x,y) && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    const finder = (x,y) =>
+      `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fffdf7"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+    svg.innerHTML = `<rect width="${N}" height="${N}" fill="#fffdf7"/><g fill="#2e2118">${cells}${finder(0,0)}${finder(N-7,0)}${finder(0,N-7)}</g>`;
+  })();
+
+  /* Reservation: opens the visitor's mail app with everything pre-filled.
+     No backend, nothing is stored or charged by this page. */
+  document.getElementById("reserveForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const email  = document.getElementById("fEmail").value.trim();
+    const date   = document.getElementById("fDate").value;
+    const guests = document.getElementById("fGuests").value.trim();
+    const err    = document.getElementById("formError");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !date || !guests) {
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+    const subject = BRAND + " founding-price reservation — wedding on " + date;
+    const body =
+      "Hi " + BRAND + " team,\n\n" +
+      "I'd like to reserve the $34.99 founding price for our wedding.\n\n" +
+      "Email: " + email + "\n" +
+      "Wedding date: " + date + "\n" +
+      "Expected guests: " + guests + "\n\n" +
+      "I understand " + BRAND + " is in development, this reservation charges nothing today, " +
+      "and I can cancel any time before launch.\n\nThanks!";
+    window.location.href = "mailto:" + CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
